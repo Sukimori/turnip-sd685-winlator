@@ -8,6 +8,4 @@ Custom-compiled **Mesa Freedreno/Turnip** Vulkan driver optimized for **Qualcomm
 - **Automated Build Pipeline:** Flat single-directory build system (`build_turnip.sh`) that compiles, strips debug symbols, packages Adrenotools `meta.json`, and publishes to GitHub Releases.
 
 ## Build Instructions (Arch Linux)
-1. `chmod +x build_turnip.sh upload_github.sh`
 2. `./build_turnip.sh`
-3. `./upload_github.sh`
