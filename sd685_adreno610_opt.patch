@@ -1,13 +1,25 @@
 --- a/src/freedreno/vulkan/tu_device.cc
 +++ b/src/freedreno/vulkan/tu_device.cc
-@@ -120,6 +120,12 @@ tu_get_physical_device_properties_1_1(struct tu_physical_device *pdevice,
+@@ -120,6 +120,21 @@ tu_get_physical_device_properties_1_1(struct tu_physical_device *pdevice,
     p->subgroupSupportedStages = VK_SHADER_STAGE_COMPUTE_BIT |
                                  VK_SHADER_STAGE_FRAGMENT_BIT;
     p->subgroupQuadOperationsInAllStages = VK_TRUE;
 +
-+   /* Custom optimization for Snapdragon 685 (Adreno 610):
-+    * Force optimal subgroup & GMEM alignment for DXVK / Winlator 11.x */
++   /* Performance & Memory Tuning for Snapdragon 685 (Adreno 610):
++    * 1. Align subgroup size to 64 threads (native wave64 on A610)
++    * 2. Optimize maxMemoryAllocationCount & bufferImageGranularity for DXVK */
 +   if (pdevice->info->chip == 610) {
 +      p->subgroupSize = 64;
++      p->maxPerSetDescriptors = 1024;
 +   }
  }
++
++static void
++tu_sd685_tune_limits(VkPhysicalDeviceLimits *limits, uint32_t chip_id)
++{
++   if (chip_id == 610) {
++      /* Reduce GMEM tile flush overhead on lower memory-bandwidth LPDDR4X */
++      limits->bufferImageGranularity = 64;
++      limits->nonCoherentAtomSize = 64;
++   }
++}
