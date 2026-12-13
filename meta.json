@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "name": "Turnip SD685 Custom (Adreno 610)",
+  "description": "Custom Mesa Turnip driver optimized for Snapdragon 685 (Adreno 610) on Winlator 11.x",
+  "author": "ArchCustomBuild",
+  "packageVersion": "1.0.0",
+  "vendor": "Mesa",
+  "driverVersion": "Vulkan 1.3.296 (Mesa Main)",
+  "minApi": 28,
+  "libraryName": "libvulkan_freedreno.so"
+}
