@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "name": "Turnip SD685 Custom (Adreno 610)",
-  "description": "Custom Mesa Turnip driver optimized for Snapdragon 685 (Adreno 610) on Winlator 11.x",
+  "name": "Turnip SD685 Custom (Eden & Winlator)",
+  "description": "Optimized Mesa Turnip Vulkan driver for Snapdragon 685 (Adreno 610) - Eden & Winlator 11.x",
   "author": "ArchCustomBuild",
   "packageVersion": "1.0.0",
   "vendor": "Mesa",
